@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Une première page HTML</title>
+        <meta charset="utf-8">
+    </head>
+    <style>
+        body {
+            background-color: rgb(89, 145, 126);
+        }
+        label {
+            color:black;
+        }
+        button {
+            background-color: rgb(243, 242, 240);
+            color:rgb(248, 4, 4)
+            }
+        .boite {
+            max-width:400px;
+            margin: auto;
+         }
+        input {
+            display: block;
+            width:100%;
+        }              
+    </style>        
+    <body>
+        <div class="boite">
+        <h1>formulaire d'inscription</h1>
+    <form>
+        <label for="nom">Nom :</label>
+        <input type="text" id="nom" name="nom" required>
+        <br><br>
+        
+        <label for="prenom">Prenom :</label>
+        <input type="text" id="prenom" name="prenom">
+        <br><br>
+
+        <label for="date-naissance">Date de naissance :</label>
+        <input type="date" id="date-naissance" name="date">
+        <br><br>
+
+        <label for="nationalité">Nationalité :</label>
+        <input type="text" id="nationalité" name="nationalité">
+        <br><br>
+
+        <label for="email">Email :</label>
+        <input type="email" id="email" name="email">
+        <br><br>
+
+        <label for="num-telephone">Numero de telephone :</label>
+        <input type="tel" id="num-telephone" name="numero de telephone">
+        <br><br>
+
+        <label for="id-permanent">Id permanent :</label>
+        <input type="text" id="id-permanent" name="id-permanent">
+        <br><br>
+        <label for="filière">Filière :</label>
+        <input type="text" id="filière" name="filière">
+        <br><br>
+        <label for="niveau">Niveau :</label>
+        <input type="text" id="niveau" name="niveau">
+        <br><br>
+        <label for="nom-prenom-parent-tuteur">Nom et prenom du parent ou tuteur :</label>
+        <input type="text" id="nom-prenom-parent-tuteur" name="nom et prenom du parent ou tuteur">
+        <br><br>
+        <label for="numero-parent-tuteur">Numero du parent ou tuteur :</label>
+        <input type="text" id="numero-parent-tuteur" name="numero du parent ou tuteur">
+        <br><br> 
+        <button type="submit" onclick="direSalut()">envoyer</button>
+    </form>
+    </div>
+    <script>
+    function direInscriptionreussit() {
+        alert("Inscription reussit");
+    } 
+    </script>  
+    </body>
+</html>
