@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Une première page HTML </title>
+        <meta charset="utf-8">
+    </head>
+    <style>
+        body {
+           margin: 0;
+           min-height: 100vh;
+           display: grid;
+           place-content: center;
+           justify-items: center;
+           padding: 20px;
+           text-align: center;
+           font-family: system-ui, sans-serif;
+           color: #FDF6FF;
+           background: radial-gradient(circle at top ,#3B2A78, #171445 65%);
+           overflow-x: hidden;
+        }
+        h1 {
+            margin: 0;
+            font: bold clamp(2.5rem, 10vw, 5rem) Georgia, serif;
+            background: linear-gradient(100deg, #FFC94A 40%, #FFF3C4 50%, #FFC94A 60%);
+            background-size: 250% 100%;
+            -webkit-background-clip: text;
+            color: transparent;
+            animation: reflet 3s linear infinite;
+        }
+        p {
+            font-size: 1.2rem; max-width: 32ch; line-height: 1.6;
+        }
+        label {
+            color:#FFC94A;
+            display: block;
+            margin:40px;
+        }
+        input {
+            display: block;
+            width: 280px;
+            margin: 12px auto 18px;
+            padding: 12px 18px;
+            font-size: 1rem;
+            border: 2px solid #FFC94A;
+            border-radius: 30px;
+        }
+        input:focus { outline: none; box-shadow: 0 0 18px #FFC94A;}
+        button {
+            padding: 15px 44px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #171445;
+            background: #FFC94A;
+            border: none;
+            border-radius: 30px;
+            transition: transform .2s, box-shadow .2s;
+            }
+            button:hover, button:focus-visible{transform: translateY(-3px); box-shadow: 0 8px 24px #FFC94A88;}
+            button.active { transform: scale(.95);}
+
+            #message { min-height: 2em; font: 1.4rem Georgia, serif; color: #FFC94A;}
+            .confetti {
+                position: fixed;
+                top: -12px;
+                width: 8px;
+                height: 14px;
+                pointer-events: none;
+                animation: chute 2.5s ease-in forwards;
+            }
+            @keyframes reflet { from { background-position: 100% 0; } to {background-position: -50% 0;} }
+            @keyframes chute { to { transform: translateY(105vh) rotate(540deg); } }
+
+            @media (prefers-reduced-motion: reduce) {
+                h1 { animation: none; }
+                button {transition: none;}
+                .confetti {display: none;}
+            }              
+    </style>        
+    <body>
+        <h1>BONNE ANNEE 2027</h1>
+        <p>Bonne et Heureuse Année 2027, Santé, Longevité et Succès: que 2027 soit votre année !</p>
+        <label for="Voeu">Ecrivez votre V&oelig;u :</label>
+        <br>
+        <input type="text" id="Voeu" name="Envoyer un voeu" placeholder="Pour 2027, je souhaite....">
+        <button type="submit" onclick="direVoeu()">lancer mon v&oelig;u &#10024;</button>
+        <p id="message"></p>
+        <script>
+        function direVoeu() { 
+            let texte = document.getElementById("Voeu").value.trim();
+            let message = document.getElementById("message");
+
+            if (texte === "") {
+                message.textContent="Ecrivez d'abord votre voeu"
+                return;
+            }    
+        message.textContent = "Que votre voeu se realise : " + texte;
+        lancerConfettis();
+        }
+        function lancerConfettis() {
+            const couleurs = ["#FFC94A", "#FF6B81", "#7DD3FC", "#FFFFFF"];
+
+            for (let i = 0; i < 80; i++) {
+                let c = document.createElement("span");
+                c.className = "confetti";
+                c.style.left = Math.random() * 100 + "vw";
+                c.style.background = couleurs[i % couleurs.length];
+                c.style.animationDelay = Math.random() + "s";
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 3600);
+            }
+        }    
+        </script>  
+    </body>
+    </html>
+
+
+      
